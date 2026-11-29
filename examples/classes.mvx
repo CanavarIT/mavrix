@@ -1,0 +1,20 @@
+# Classes: blueprints for objects
+class Dog
+    define __init__(self, name)
+        set self.name = name
+        set self.tricks = []
+    end
+
+    define learn(self, trick)
+        self.tricks.append(trick)
+    end
+
+    define show(self)
+        say self.name, "knows", len(self.tricks), "trick(s):", self.tricks
+    end
+end
+
+set rex = Dog("Rex")
+rex.learn("sit")
+rex.learn("roll over")
+rex.show()

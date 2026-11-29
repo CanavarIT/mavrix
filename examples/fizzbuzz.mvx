@@ -1,0 +1,12 @@
+# FizzBuzz - the classic
+count i from 1 to 15
+    if i % 15 == 0 then
+        say "FizzBuzz"
+    otherwise if i % 3 == 0 then
+        say "Fizz"
+    otherwise if i % 5 == 0 then
+        say "Buzz"
+    otherwise
+        say i
+    end
+end

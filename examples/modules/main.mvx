@@ -1,0 +1,6 @@
+# Run this file from the modules/ folder: mavrix run main.mvx
+use helpers
+use greet from helpers
+
+say helpers.greet("Ada")
+say greet("Linus")

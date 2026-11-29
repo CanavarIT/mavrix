@@ -1,0 +1,38 @@
+{
+  "name": "mavrix-language",
+  "displayName": "Mavrix",
+  "description": "Mavrix (.mvx): syntax highlighting, live errors, formatting, completion and hover help",
+  "version": "0.3.0",
+  "publisher": "CanavarIT",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/CanavarIT/mavrix" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Formatters", "Linters"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:mavrix"],
+  "dependencies": { "vscode-languageclient": "^9.0.1" },
+  "contributes": {
+    "languages": [{
+      "id": "mavrix",
+      "aliases": ["Mavrix", "mavrix"],
+      "extensions": [".mvx"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "mavrix",
+      "scopeName": "source.mavrix",
+      "path": "./syntaxes/mavrix.tmLanguage.json"
+    }],
+    "configuration": {
+      "title": "Mavrix",
+      "properties": {
+        "mavrix.path": {
+          "type": "string",
+          "default": "mavrix",
+          "description": "Path to the `mavrix` command (needs `pip install mavrix` or `pip install -e .`)."
+        }
+      }
+    },
+    "configurationDefaults": { "[mavrix]": { "editor.defaultFormatter": "CanavarIT.mavrix-language", "editor.tabSize": 4 } }
+  }
+}

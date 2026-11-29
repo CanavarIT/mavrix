@@ -1,0 +1,18 @@
+# A small game: guess the secret number
+use random
+set secret = random.randint(1, 20)
+set tries = 0
+
+say "I'm thinking of a number between 1 and 20."
+repeat forever
+    ask number guess "Your guess: "
+    increase tries by 1
+    if guess is less than secret then
+        say "Too small!"
+    otherwise if guess is greater than secret then
+        say "Too big!"
+    otherwise
+        say "Correct! It took you", tries, "tries."
+        stop loop
+    end
+end

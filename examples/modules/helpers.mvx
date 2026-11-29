@@ -1,0 +1,6 @@
+# A reusable module: other files can `use helpers`
+set GREETING = "Hello"
+
+define greet(name)
+    give back GREETING + ", " + name + "!"
+end

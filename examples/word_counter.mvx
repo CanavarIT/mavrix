@@ -1,0 +1,15 @@
+# Count words with a dictionary
+set text = "the quick brown fox jumps over the lazy dog the end"
+set counts = {}
+
+for each word in text.split()
+    if counts contains word then
+        change counts[word] by 1
+    otherwise
+        set counts[word] = 1
+    end
+end
+
+for each word, n in sorted(counts.items())
+    say word, "->", n
+end

@@ -1,0 +1,20 @@
+# One class can build on another
+class Animal
+    define __init__(self, name)
+        set self.name = name
+    end
+
+    define speak(self)
+        give back self.name + " makes a sound"
+    end
+end
+
+class Dog(Animal)
+    define speak(self)
+        give back self.name + " says Woof!"
+    end
+end
+
+for each pet in [Animal("Generic"), Dog("Rex")]
+    say pet.speak()
+end

@@ -1,0 +1,14 @@
+# Lists, loops and totals
+set items = ["apple", "bread", "milk"]
+set prices = [0.5, 1.2, 0.99]
+set total = 0
+
+for each price in prices
+    change total by price
+end
+
+say "We need", len(items), "things"
+for each item in items
+    say "-", item
+end
+say "Total: $" + str(round(total, 2))

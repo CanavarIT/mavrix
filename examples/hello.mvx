@@ -1,0 +1,4 @@
+# Your first Mavrix program
+say "Hello, world!"
+ask name "What is your name? "
+say "Nice to meet you,", name

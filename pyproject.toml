@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mavrix"
+dynamic = ["version"]
+description = "A small, readable language that transpiles to Python - made for learning and teaching."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CanavarIT" }]
+keywords = [
+    "transpiler", "compiler", "education", "teaching", "beginners", "language", "python",
+    "language-server", "lsp", "formatter",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Compilers",
+]
+
+[project.scripts]
+mavrix = "mavrix.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/CanavarIT/mavrix"
+Documentation = "https://github.com/CanavarIT/mavrix/blob/main/docs/SYNTAX.md"
+Source = "https://github.com/CanavarIT/mavrix"
+Issues = "https://github.com/CanavarIT/mavrix/issues"
+Changelog = "https://github.com/CanavarIT/mavrix/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "mavrix.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

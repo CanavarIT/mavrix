@@ -1,0 +1,17 @@
+# Safe calculator: errors are caught, the program keeps going
+define divide_numbers(a, b)
+    if b == 0 then
+        fail "Cannot divide by zero"
+    end
+    give back a / b
+end
+
+for each pair in [(10, 2), (7, 0), (9, 3)]
+    try
+        say pair[0], "/", pair[1], "=", divide_numbers(pair[0], pair[1])
+    on error ZeroDivisionError as problem
+        say "math problem:", problem
+    on error as problem
+        say "skipped:", problem
+    end
+end

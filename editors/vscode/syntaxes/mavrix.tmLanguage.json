@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Mavrix",
+  "scopeName": "source.mavrix",
+  "patterns": [
+    { "include": "#comment" }, { "include": "#strings" }, { "include": "#keywords" },
+    { "include": "#constants" }, { "include": "#numbers" }, { "include": "#function-def" }, { "include": "#operators" }
+  ],
+  "repository": {
+    "comment": { "name": "comment.line.number-sign.mavrix", "match": "#.*$" },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.triple.mavrix", "begin": "[rRbBfF]*\"\"\"", "end": "\"\"\"" },
+        { "name": "string.quoted.triple.mavrix", "begin": "[rRbBfF]*'''", "end": "'''" },
+        { "name": "string.quoted.double.mavrix", "begin": "[rRbBfF]*\"", "end": "\"|$", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.mavrix" }] },
+        { "name": "string.quoted.single.mavrix", "begin": "[rRbBfF]*'", "end": "'|$", "patterns": [{ "match": "\\\\.", "name": "constant.character.escape.mavrix" }] }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.mavrix", "match": "\\b(if|then|otherwise|else|while|repeat|forever|times|for|each|count|from|to|step|stop loop|skip|do nothing|give back|end|try|on error|always|fail|ensure|with|do)\\b" },
+        { "name": "keyword.other.mavrix", "match": "\\b(say|ask|number|decimal|set|change|increase|decrease|multiply|divide|by|use|as|delete|global|nonlocal)\\b" },
+        { "name": "storage.type.mavrix", "match": "\\b(define|class)\\b" },
+        { "name": "keyword.operator.word.mavrix", "match": "\\b(and|or|not|in|is|is not|is at least|is at most|is greater than|is less than|is equal to|is not equal to|contains|does not contain|length of|mod)\\b" }
+      ]
+    },
+    "constants": { "name": "constant.language.mavrix", "match": "\\b(true|false|nothing)\\b" },
+    "numbers": { "name": "constant.numeric.mavrix", "match": "\\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\\d[\\d_]*(\\.\\d*)?([eE][+-]?\\d+)?[jJ]?)\\b" },
+    "function-def": {
+      "match": "\\b(define|class)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": { "1": { "name": "storage.type.mavrix" }, "2": { "name": "entity.name.function.mavrix" } }
+    },
+    "operators": { "name": "keyword.operator.mavrix", "match": "==|!=|<=|>=|\\*\\*|//|[-+*/%<>=&|^~]" }
+  }
+}

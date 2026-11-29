@@ -1,0 +1,10 @@
+# Handling errors without crashing
+try
+    ask number a "Top number: "
+    ask number b "Bottom number: "
+    say a / b
+on error as problem
+    say "Something went wrong:", problem
+always
+    say "Thanks for using the calculator!"
+end

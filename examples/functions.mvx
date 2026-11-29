@@ -1,0 +1,15 @@
+# Functions: define ... give back ... end
+define square(x)
+    give back x * x
+end
+
+define greet(name, excited)
+    if excited then
+        give back "Hello, " + name + "!"
+    end
+    give back "Hello, " + name
+end
+
+say square(7)
+say greet("Ada", true)
+say greet("Linus", false)

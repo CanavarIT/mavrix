@@ -1,0 +1,11 @@
+# Build new lists from old ones
+set numbers = [1, 2, 3, 4, 5, 6]
+
+set squares = [n * n for each n in numbers]
+set evens = [n for each n in numbers if n mod 2 == 0]
+set lookup = {n: n * n for each n in numbers if n is at most 3}
+
+say "squares:", squares
+say "evens:  ", evens
+say "lookup: ", lookup
+say "total:  ", sum(n for each n in numbers)
