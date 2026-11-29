@@ -16,7 +16,9 @@ class CodegenTests(unittest.TestCase):
         self.assertEqual(py(src).splitlines()[1:], ["x += 2", "x += 1", "x -= 1", "x *= 3", "x /= 2"])
 
     def test_plain_python_style_assignment_works(self):
-        self.assertEqual(py("a = 1\nb = a\na += 2\na, b = b, a"), "a = 1\nb = a\na += 2\na, b = (b, a)")
+        out = py("a = 1\nb = a\na += 2\na, b = b, a")
+        # Python 3.9 and 3.10 write the target as "(a, b)", newer versions as "a, b".
+        self.assertEqual(out.replace("(a, b) =", "a, b ="), "a = 1\nb = a\na += 2\na, b = (b, a)")
 
     def test_if_chain(self):
         out = py("set a = 1\nif a == 1 then\nsay 1\notherwise if a == 2 then\nsay 2\nelse\nsay 3\nend")
@@ -27,7 +29,8 @@ class CodegenTests(unittest.TestCase):
         self.assertIn("for _ in range(3):", py("repeat 3 times\nsay 1\nend"))
         self.assertIn("while True:", py("repeat forever\nstop loop\nend"))
         self.assertIn("for x in [1, 2]:", py("for each x in [1, 2]\nsay x\nend"))
-        self.assertIn("for k, v in {}.items():", py("for each k, v in {}.items()\nsay k\nend"))
+        self.assertRegex(py("for each k, v in {}.items()\nsay k\nend"),
+                         r"for \(?k, v\)? in \{\}\.items\(\):")
 
     def test_count_is_inclusive(self):
         self.assertIn("range(1, 11)", py("count i from 1 to 10\nsay i\nend"))
