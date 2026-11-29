@@ -10,7 +10,7 @@ A small, beginner-friendly language with a real compiler front-end — built for
 [![CI](https://img.shields.io/github/actions/workflow/status/CanavarIT/mavrix/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=tests)](https://github.com/CanavarIT/mavrix/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-d40000?style=for-the-badge)](https://github.com/CanavarIT/mavrix/tree/main/LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![PyPI](https://img.shields.io/pypi/v/mavrix?style=for-the-badge&logo=pypi&logoColor=white&color=d40000)](https://pypi.org/project/mavrix/)
+[![PyPI](https://img.shields.io/pypi/v/mavrix?style=for-the-badge&logo=pypi&logoColor=white&color=d40000&cacheSeconds=3600)](https://pypi.org/project/mavrix/)
 [![Downloads](https://img.shields.io/pypi/dm/mavrix?style=for-the-badge&color=000000)](https://pypi.org/project/mavrix/)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen?style=for-the-badge)](https://github.com/CanavarIT/mavrix/blob/main/pyproject.toml)
 
